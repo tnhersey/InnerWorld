@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sorumluluk - Değerler Atölyesi</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f4f5fb;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: #fff;
+            padding: 18px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .site-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .site-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .back-link {
+            text-decoration: none;
+        }
+
+        .back-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.16);
+            color: #dcfce7;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.28);
+            transform: translateY(-1px);
+        }
+
+        .back-btn span.icon {
+            font-size: 1.1rem;
+        }
+
+        main {
+            flex: 1;
+            padding: 26px 16px 32px;
+        }
+
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            padding: 26px 20px 26px;
+        }
+
+        @media (min-width: 768px) {
+            .content {
+                padding: 32px 32px 30px;
+            }
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            font-weight: 600;
+            color: #16a34a;
+            background: #dcfce7;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .tag-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #16a34a;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .lead {
+            font-size: 0.98rem;
+            color: #4b5563;
+            margin-bottom: 18px;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin: 20px 0 8px;
+            color: #111827;
+        }
+
+        h3 {
+            font-size: 1rem;
+            margin: 14px 0 6px;
+            color: #1f2933;
+        }
+
+        p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #374151;
+        }
+
+        ul {
+            margin: 6px 0 12px 18px;
+            font-size: 0.94rem;
+            color: #374151;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .info-box {
+            margin: 16px 0 18px;
+            padding: 14px;
+            border-radius: 14px;
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            font-size: 0.9rem;
+        }
+
+        .info-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #065f46;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 0 3px;
+            border-radius: 5px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li::before {
+            content: "✔";
+            margin-right: 8px;
+            font-size: 0.8rem;
+            color: #16a34a;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+            padding: 0 0 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <header>
+        <div class="header-inner">
+            <div>
+                <div class="site-title">Değerler Atölyesi</div>
+                <div class="site-subtitle">İçsel Dünya · Sorumluluk Modülü</div>
+            </div>
+
+            <a href="index.html" class="back-link">
+                <button class="back-btn">
+                    <span class="icon">←</span>
+                    Ana Sayfaya Dön
+                </button>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <article class="content">
+
+            <div class="tag">
+                <span class="tag-dot"></span>
+                SORUMLULUK
+            </div>
+
+            <h1>Sorumluluk: Kendi Yaşamının ve Davranışlarının Yönetimi</h1>
+
+            <p class="lead">
+                Sorumluluk, hayatın her alanında ihtiyaç duyduğumuz temel bir beceridir.
+                Yaptığımız davranışların sonuçlarını kabul etmek, görevlerimizi zamanında yerine getirmek
+                ve topluma katkıda bulunmak sorumluluğun temelidir.
+            </p>
+
+            <div class="meta">
+                <span><strong>Odağımız:</strong> Kişisel gelişim, okul yaşamı, toplumsal bilinç</span>
+                <span><strong>Hedef grup:</strong> Ortaöğretim öğrencileri</span>
+            </div>
+
+            <h2>1. Sorumluluk Nedir?</h2>
+            <p>
+                Sorumluluk, yalnızca verilen bir görevi yerine getirmek değildir;
+                <strong>kendi davranışlarının ve seçimlerinin sonuçlarını sahiplenmek</strong> demektir.
+            </p>
+
+            <ul>
+                <li>Verilen görevi yapmak,</li>
+                <li>Zamanı iyi kullanmak,</li>
+                <li>Kendine ve başkalarına zarar vermeyecek şekilde davranmak,</li>
+                <li>Hataları kabul edip telafi etmeye çalışmak</li>
+            </ul>
+
+            <p>
+                sorumluluğun günlük hayattaki görünümleridir.
+            </p>
+
+            <h2>2. Sorumluluk Neden Önemlidir?</h2>
+            <p>
+                Sorumluluk duygusu gelişmiş bireyler:
+            </p>
+
+            <ul class="checklist">
+                <li>Hedeflerine daha kolay ulaşır.</li>
+                <li>Zaman yönetiminde başarılı olurlar.</li>
+                <li>Hatalarıyla yüzleşmekten kaçmazlar.</li>
+                <li>Başkalarına güven veren bir karakter sergiler.</li>
+            </ul>
+
+            <p>
+                Bir okulda sorumluluk kültürü yerleştiğinde,
+                öğrenciler hem kendi öğrenmelerinin sahibi olur hem de sınıf ortamının gelişimine katkı sağlar.
+            </p>
+
+            <h2>3. Sorumluluk Türleri</h2>
+
+            <h3>3.1. Kişisel Sorumluluk</h3>
+            <p>
+                Kendi sağlık, düzen, temizlik, ödev ve zaman yönetiminden sorumlu olmaktır.
+            </p>
+
+            <h3>3.2. Akademik Sorumluluk</h3>
+            <p>
+                Derslere zamanında gelmek, ödevleri teslim etmek ve öğrenme sürecine aktif katılmak akademik sorumluluğun parçalarıdır.
+            </p>
+
+            <h3>3.3. Sosyal Sorumluluk</h3>
+            <p>
+                Topluma katkı sağlamak, çevreyi korumak ve başkalarının haklarına saygı göstermek sosyal sorumluluğun temelidir.
+            </p>
+
+            <h2>4. Sorumluluk Sahibi Olmanın Yolları</h2>
+
+            <h3>4.1. Planlama Yapmak</h3>
+            <p>
+                Günlük, haftalık ve aylık plan yapmak; hedeflere ulaşmayı kolaylaştırır.
+            </p>
+
+            <h3>4.2. Öncelik Belirlemek</h3>
+            <p>
+                Önemli işler ile acil işler arasındaki farkı anlamak sorumluluğu yönetir.
+            </p>
+
+            <h3>4.3. Zamanında Başlamak</h3>
+            <p>
+                Ertelemek, sorumluluğu zorlaştırır.  
+                Erken başlamak ise kontrolü güçlendirir.
+            </p>
+
+            <h3>4.4. Hataları Telafi Etmek</h3>
+            <p>
+                Hata yapmak sorun değildir; önemli olan hatayı kabul edip düzeltme çabası göstermektir.
+            </p>
+
+            <h2>5. Okul Ortamında Sorumluluğu Geliştiren Etkinlikler</h2>
+
+            <h3>5.1. “Görev Panosu”</h3>
+            <p>
+                Sınıf içinde düzen, malzemeler ve grup çalışmaları için görev dağılımı yapılabilir.
+            </p>
+
+            <h3>5.2. “Haftalık Hedef Kartı”</h3>
+            <p>
+                Her öğrenci bir haftalık akademik ve kişisel hedef belirler, hafta sonunda kendini değerlendirir.
+            </p>
+
+            <h3>5.3. “Benim Etkim” Etkinliği</h3>
+            <p>
+                Öğrenciler kendi davranışlarının sınıfa nasıl bir etki yarattığını tartışır:
+            </p>
+            <ul>
+                <li>Derse geç gelmek sınıfı nasıl etkiler?</li>
+                <li>Sınıfı kirletmek kimin işini zorlaştırır?</li>
+                <li>Destek olmak hangi ortamları güzelleştirir?</li>
+            </ul>
+
+            <h2>6. Dijital Dünyada Sorumluluk</h2>
+            <p>
+                Sorumluluk artık yalnızca fiziksel dünyada değil; çevrim içi davranışlarda da görülmelidir.
+            </p>
+
+            <ul>
+                <li>İnternette bilgi paylaşmadan önce doğruluğunu kontrol etmek,</li>
+                <li>Zararlı içerikler yaymamak,</li>
+                <li>Başkalarının özel bilgilerini izinsiz paylaşmamak</li>
+            </ul>
+
+            <p>
+                dijital sorumluluğun ana temelidir.
+            </p>
+
+            <div class="info-box">
+                <div class="info-title">Unutma:</div>
+                Sorumluluk, disiplin değil; <strong>kendini yönetme becerisidir</strong>.
+                Kendi hayatının direksiyonuna geçtiğinde, başarı kaçınılmaz hale gelir.
+            </div>
+
+        </article>
+    </main>
+
+    <footer>
+        Değerler Atölyesi · Sorumluluk Sayfası
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Empati & Saygı Anketi - Giriş</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #5ab9ff, #0077cc);
+            font-family: Arial, sans-serif;
+        }
+
+        .kutu {
+            width: 380px;
+            background: white;
+            padding: 35px 30px;
+            border-radius: 18px;
+            box-shadow: 0 0 35px rgba(0,0,0,0.22);
+            text-align: center;
+
+            /* MÜKEMMEL ORTALAMA */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin: 10px 0 25px;
+            color: #0077cc;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .input-grup {
+            width: 100%;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            color: #005fa3;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            font-size: 16px;
+            border-radius: 10px;
+            background: #f4f8ff;
+            border: 1px solid #b7d7ff;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #0077cc;
+            outline: none;
+            background: #eef6ff;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            background: #0077cc;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #005fa3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="kutu">
+    <h1>Empati & Saygı Anketi</h1>
+
+    <form action="anket.html" method="GET">
+
+        <div class="input-grup">
+            <label>İsim</label>
+            <input type="text" name="isim" required>
+        </div>
+
+        <div class="input-grup">
+            <label>Soyisim</label>
+            <input type="text" name="soyisim" required>
+        </div>
+
+        <div class="input-grup">
+            <label>Şube</label>
+            <input type="text" name="sube" required>
+        </div>
+
+        <div class="input-grup">
+            <label>Numara</label>
+            <input type="number" name="numara" required>
+        </div>
+
+        <button class="btn" type="submit">Ankete Başla</button>
+
+    </form>
+</div>
+
+</body>
+</html>

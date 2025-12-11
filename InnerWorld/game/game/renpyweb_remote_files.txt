@@ -1,0 +1,36 @@
+images/badending_mert_crying.png
+image 1280,720
+images/bg_classroom.png
+image 1280,720
+images/bg_classroom_blur.png
+image 1536,1024
+images/bullies_angry_group.png
+image 1280,720
+images/bullies_sorry.png
+image 1280,720
+images/bullies_teasing.png
+image 1280,720
+images/ceren_neutral.png
+image 1280,720
+images/ceren_worried.png
+image 1280,720
+images/goodending_happy_scene.png
+image 1280,720
+images/mert_back.png
+image 1280,720
+images/mert_neutral.png
+image 1280,720
+images/mert_sad.png
+image 1280,720
+images/mert_scared.png
+image 1536,1024
+images/mert_sitting_sad.png
+image 1280,720
+images/scene_mert_leaving.png
+image 1280,720
+images/ui_cover.png
+image 1280,720
+images/ui_credits_bg.png
+image 1280,720
+images/ui_textbox_bg.png
+image 1280,720

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Empati - Değerler Atölyesi</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f4f5fb;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #fff;
+            padding: 18px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .site-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .site-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .back-link {
+            text-decoration: none;
+        }
+
+        .back-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.16);
+            color: #e0e7ff;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.28);
+            transform: translateY(-1px);
+        }
+
+        .back-btn span.icon {
+            font-size: 1.1rem;
+        }
+
+        main {
+            flex: 1;
+            padding: 26px 16px 32px;
+        }
+
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            padding: 26px 20px 26px;
+        }
+
+        @media (min-width: 768px) {
+            .content {
+                padding: 32px 32px 30px;
+            }
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            font-weight: 600;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .tag-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4f46e5;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .lead {
+            font-size: 0.98rem;
+            color: #4b5563;
+            margin-bottom: 18px;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 24px;
+        }
+
+        .meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #d1d5db;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin: 20px 0 8px;
+            color: #111827;
+        }
+
+        h3 {
+            font-size: 1rem;
+            margin: 14px 0 6px;
+            color: #1f2933;
+        }
+
+        p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #374151;
+        }
+
+        ul {
+            margin: 6px 0 12px 18px;
+            font-size: 0.94rem;
+            color: #374151;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .info-box {
+            margin: 16px 0 18px;
+            padding: 14px 14px 14px;
+            border-radius: 14px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+        }
+
+        .info-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #111827;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 0 3px;
+            border-radius: 5px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li::before {
+            content: "✔";
+            margin-right: 8px;
+            font-size: 0.8rem;
+            color: #16a34a;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9ca3af;
+            padding: 0 0 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <header>
+        <div class="header-inner">
+            <div>
+                <div class="site-title">Değerler Atölyesi</div>
+                <div class="site-subtitle">İçsel Dünya · Empati Modülü</div>
+            </div>
+
+            <a href="index.html" class="back-link">
+                <button class="back-btn">
+                    <span class="icon">←</span>
+                    Ana Sayfaya Dön
+                </button>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <article class="content">
+            <div class="tag">
+                <span class="tag-dot"></span>
+                EMPATİ
+            </div>
+
+            <h1>Empati: Karşıdakinin Gözünden Dünyaya Bakabilmek</h1>
+            <p class="lead">
+                Empati, sadece “senin yerinde olsam” demek değildir; 
+                gerçekten durup <span class="highlight">karşımızdaki kişinin duygusunu hissetmeye çalışmak</span>, 
+                ona zarar vermemek için kendimizi kontrol etmek ve ilişkilerimizi güçlendiren sağlıklı sınırlar kurmaktır.
+            </p>
+
+            <div class="meta">
+                <span><strong>Odağımız:</strong> Okulda empati, arkadaşlık, sınıf iklimi</span>
+                <span class="meta-dot"></span>
+                <span><strong>Hedef grup:</strong> Ortaöğretim öğrencileri</span>
+            </div>
+
+            <h2>1. Empati Nedir, Neyi Değiştirir?</h2>
+            <p>
+                Empati, en basit haliyle, <strong>“kendimi onun yerine koymaya çalışıyorum”</strong> çabasıdır.
+                Duyguları okumayı, anlamlandırmayı ve buna göre davranmayı içerir. 
+                Empati kuran kişi:
+            </p>
+            <ul>
+                <li>Sadece ne söylendiğini değil, <strong>nasıl hissedildiğini</strong> de fark eder.</li>
+                <li>Tepki vermeden önce, sözünün ve davranışının <strong>etkisini düşünür</strong>.</li>
+                <li>Karşısındakinin duygusunu küçümsemez, alay konusu yapmaz.</li>
+            </ul>
+            <p>
+                Bu yüzden empati, sınıf ikliminde adeta görünmeyen bir “güven ağı” oluşturur:
+                Öğrenciler kendilerini güvende hissettikçe daha rahat soru sorar, hata yapmaktan daha az çekinir
+                ve öğrenme ortamı sağlıklı hale gelir.
+            </p>
+
+            <h2>2. Empati ile Acıma Arasındaki Fark</h2>
+            <p>
+                Günlük hayatta sıkça karışan iki kavram vardır: <strong>empati</strong> ve <strong>acıma</strong>.
+            </p>
+            <ul>
+                <li><strong>Acıma:</strong> “Yazık ya…” diyerek üstten bakmak, kişiyi güçsüz görmek.</li>
+                <li><strong>Empati:</strong> “Şu an onun için durum zor olmalı, ben olsam ne hissederdim?” diyerek yan yana durmak.</li>
+            </ul>
+            <p>
+                Empati, karşımızdakini aşağıya çekmez, tam tersine <strong>yanında durmamıza</strong> yardımcı olur.
+                Bu da ilişkilerde saygıyı güçlendirir.
+            </p>
+
+            <div class="info-box">
+                <div class="info-title">Hatırlatma:</div>
+                Empati, “her şeye katılmak” demek değildir.  
+                Karşımızdaki kişinin duygusunu anlayıp saygı gösterirken, yine de kendi düşüncemizi ve sınırlarımızı
+                koruyabiliriz.
+            </div>
+
+            <h2>3. Okul Ortamında Empati Neden Önemli?</h2>
+            <p>
+                Okul, yalnızca derslerin işlendiği bir yer değil, aynı zamanda 
+                <strong>iletişim, iş birliği ve anlaşmazlık yönetimi</strong>nin her gün pratik edildiği bir yaşam alanıdır.
+                Empatinin güçlü olduğu bir sınıfta:
+            </p>
+            <ul class="checklist">
+                <li>Alay, dışlama ve zorbalık azalır.</li>
+                <li>Öğrenciler birbirlerini daha kolay “dinler”.</li>
+                <li>Farklı düşüncelere tahammül artar.</li>
+                <li>Hata yapmanın “ayıp” değil, <strong>öğrenmenin doğal bir parçası</strong> olduğu kabul edilir.</li>
+            </ul>
+            <p>
+                Empati gelişmedikçe, öğrenciler küçük şakaların bile bazen 
+                <span class="highlight">derin izler bırakabileceğini</span> fark edemeyebilir.  
+                Bir cümle, bir bakış ya da bir grup içi espri; bir öğrencinin okuldan soğumasına bile neden olabilir.
+            </p>
+
+            <h2>4. Empati Kurmanın Üç Adımı</h2>
+            <h3>4.1. Gözlemle: Yüz İfadeleri ve Beden Dili</h3>
+            <p>
+                Empati, önce <strong>fark etmekle</strong> başlar. Arkadaşımızın yüz ifadesi, ses tonu, beden dili bize çok şey söyler:
+            </p>
+            <ul>
+                <li>Normalde neşeli olan biri bugün daha sessizse, muhtemelen bir şey onu rahatsız ediyordur.</li>
+                <li>Konuşmaya çalıştığımızda kısa cevaplar veriyorsa, belki de kendini anlatacak gücü yoktur.</li>
+                <li>Bir konuyla ilgili espri yaptığımızda yüzü asılıyorsa, o konu onun için hassas olabilir.</li>
+            </ul>
+
+            <h3>4.2. Anlamaya Çalış: Önce Dinle, Sonra Yorum Yap</h3>
+            <p>
+                Empatinin ikinci adımı, <strong>yorum yapmadan dinlemektir</strong>.  
+                Yargılamak yerine, anlamaya çalışarak soru sorabiliriz:
+            </p>
+            <ul>
+                <li>“Bugün biraz sessizsin, bir şey mi oldu?”</li>
+                <li>“İstersen anlatabilirsin, dinlerim.”</li>
+                <li>“Şu an kendini nasıl hissediyorsun?”</li>
+            </ul>
+            <p>
+                Bu cümleler, karşı tarafa “yalnız değilsin, buradayım” mesajı verir.
+            </p>
+
+            <h3>4.3. Tepki Ver: Yargılamadan, Küçümsemeden</h3>
+            <p>
+                Bir arkadaşımız duygusunu paylaştığında, ağzımızdan çıkacak cümle çok önemlidir.  
+                Empatik bir tepki şöyle olabilir:
+            </p>
+            <ul>
+                <li>“Böyle hissetmen normal, ben olsam ben de zorlanırdım.”</li>
+                <li>“Bunu yaşamak gerçekten yorucu olmalı, yanındayım.”</li>
+                <li>“İstersen birlikte çözüm düşünebiliriz.”</li>
+            </ul>
+            <p>
+                Empati kurarken, “abartıyorsun”, “takma kafana”, “herkesin başına gelir” gibi
+                cümleler duyguyu küçümser ve aradaki güveni zedeler.
+            </p>
+
+            <h2>5. Dijital Dünyada Empati</h2>
+            <p>
+                Empati yalnızca yüz yüze iletişimde değil, <strong>sosyal medyada ve mesajlaşmalarda</strong> da gereklidir.
+                Ekranda gördüğümüz isimler, arkasında gerçek duyguları olan insanlardır.
+            </p>
+            <ul>
+                <li>Bir espriyi, karşı tarafın ses tonunu ve yüz ifadesini görmeden yazıyoruz.</li>
+                <li>Yanlış anlaşılma ihtimali çok daha yüksek.</li>
+                <li>Bazen tek bir yorum, o kişinin gününü, hatta haftasını etkileyebiliyor.</li>
+            </ul>
+            <p>
+                Bu yüzden, “Gönder” tuşuna basmadan önce şunu sormak önemlidir:
+                <span class="highlight">“Bunu biri bana yazsaydı nasıl hissederdim?”</span>
+            </p>
+
+            <h2>6. Empatiyi Güçlendirmek İçin Küçük Egzersizler</h2>
+            <p>Aşağıdaki etkinlikler, sınıf ve okul ortamında empatiyi adım adım güçlendirmeye yardımcı olabilir:</p>
+
+            <h3>6.1. “Onun Gözünden” Etkinliği</h3>
+            <p>
+                Bir olay anlatılır (örneğin; sınıfta bir öğrencinin sürekli sözünün kesilmesi).  
+                Öğrencilerden şu rollerin yerine kendilerini koymaları istenir:
+            </p>
+            <ul>
+                <li>Sürekli sözü kesilen öğrenci</li>
+                <li>Onun sözünü kesen arkadaş</li>
+                <li>Bunu izleyen sınıf arkadaşı</li>
+                <li>Öğretmen</li>
+            </ul>
+            <p>
+                Her rol için şu sorular yanıtlanır:
+            </p>
+            <ul>
+                <li>“Bu durumda kendimi nasıl hissederdim?”</li>
+                <li>“Ne söylemek isterdim?”</li>
+                <li>“Bu durumu daha iyi hale getirecek bir cümle ne olurdu?”</li>
+            </ul>
+
+            <h3>6.2. “Empati Cümleleri Panosu”</h3>
+            <p>
+                Sınıf panosuna, öğrencilerin ürettiği empatik cümleler asılabilir:
+            </p>
+            <ul>
+                <li>“Seni anlıyorum, bu senin için zor olmalı.”</li>
+                <li>“İstersen birlikte çözüm bulabiliriz.”</li>
+                <li>“Seni dinlemeye hazırım.”</li>
+            </ul>
+            <p>
+                Bu pano, zamanla sınıfın “ortak dili” haline gelir ve öğrenciler zorlandıklarında buradan cümle seçebilir.
+            </p>
+
+            <h3>6.3. “Söz Hakkı Nöbetçisi”</h3>
+            <p>
+                Her derste bir öğrenci “söz hakkı nöbetçisi” olur ve tartışma sırasında:
+            </p>
+            <ul>
+                <li>Sözü kesilen arkadaşları hatırlatır.</li>
+                <li>Herkese konuşma fırsatı verilmesi için öğretmene destek olur.</li>
+                <li>Alay veya küçümseme olduğunda nazikçe uyarır.</li>
+            </ul>
+            <p>
+                Bu rol, öğrencilerin hem sorumluluk üstlenmesini hem de empatiyi aktif olarak pratik etmelerini sağlar.
+            </p>
+
+            <h2>7. Empati, Güven ve Sınır</h2>
+            <p>
+                Empati, başkaları için <strong>kendimizi tamamen yok saymak</strong> değildir.  
+                Tam tersine, hem kendi duygumuzu hem de karşımızdakinin duygusunu aynı anda görebilmektir.
+            </p>
+            <p>
+                Bir arkadaşımıza empati kurarken:
+            </p>
+            <ul>
+                <li>Kendi değerlerimizden vazgeçmek zorunda değiliz.</li>
+                <li>Katılmadığımız bir düşünceyi saygıyla tartışabiliriz.</li>
+                <li>“Seni anlıyorum ama aynı fikirde değilim” diyebiliriz.</li>
+            </ul>
+            <p>
+                Böylece, hem <strong>saygı</strong> hem de <strong>empati</strong> aynı anda korunmuş olur.
+            </p>
+
+            <div class="info-box">
+                <div class="info-title">Son Söz:</div>
+                Empati, tek bir derste öğrenilecek bir konu değil, <strong>her gün küçük adımlarla gelişen bir beceridir</strong>.  
+                Her gün bir kişiyi biraz daha dikkatli dinlemek, kimseyi küçümsemeden konuşmak ve bir cümle kurmadan önce
+                “Bu söz karşımdaki kişiyi nasıl etkiler?” diye düşünmek bile büyük bir başlangıçtır.
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        Değerler Atölyesi · Empati Sayfası
+    </footer>
+</div>
+</body>
+</html>
